@@ -20,7 +20,6 @@ Install bin/toggle-panel-pin as an executable and register the absolute path as 
 
 Each folder under kwin/scripts or kwin/effects is one complete source package. Inspect metadata.json. Check kpackagetool6 --list-types and --help. Use the matching KWin/Script or KWin/Effect type with --install and an absolute package directory, as the desktop user. Check for existing IDs before upgrading. Enable selected scripts in System Settings → Window Management → KWin Scripts and effects under Desktop Effects. If absent check the relevant kwinrc Plugins key (package ID plus Enabled), reconfigure through KWin D-Bus if supported or arrange a normal sign-out. Verify actual behavior. Undo by disabling and removing only the new package with the same type and ID.
 
-* almost-maximize registers Ctrl+Alt+Meta+C. Check a resizable window centers at 90% of the usable area.
 * vicinae-no-animation grabs open/close animations. Compare launcher responsiveness before and after.
 
 ## Picture in picture

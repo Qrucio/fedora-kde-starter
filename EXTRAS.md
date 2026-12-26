@@ -20,11 +20,10 @@ Offer Dark Reader, SponsorBlock, Global Speed, Plasma Integration, Vicinae Integ
 
 For Vesktop offer BetterGifPicker, ClearURLs, ImageZoom, QuickReply, SpotifyControls and WebScreenShareFixes after discussing third-party client implications. For Spotify offer Spicetify Marketplace only if requested, explain update breakage and keep a stock restore path. For dictation offer Wispr Flow or OpenWhispr, discuss local versus cloud processing, microphone access and Ctrl+Space conflicts with input methods.
 
-## Terminal and editor
+## Editor
 
-For a developer terminal install Ghostty, Zsh, JetBrainsMono Nerd Font and Starship first. Verify the shell path, installed font and theme. Merge terminal/config into the Ghostty config and terminal/starship.toml into the Starship config. Keep clipboard paste protection. Test a new window before closing the old one.
 
-Offer fzf, zoxide, Atuin, zsh-autosuggestions and zsh-syntax-highlighting. Merge only missing initialization into interactive .zshrc. Use installed plugin locations and supported commands. Load fzf --zsh, zoxide init zsh, atuin init zsh --disable-up-arrow and starship init zsh through the respective shell initialization snippets. Load highlighting last. Leave history sync off unless requested. Validate with zsh -n and a new interactive shell. Offer a Dolphin service menu using ghostty +new-window --working-directory=%f for one local directory. To put the action at the top level, adapt the installed Ghostty service menu under the user KIO servicemenus directory, set X-KDE-Priority=TopLevel and mark that reviewed desktop file executable. Test a path with spaces. For Zed offer VS Code bindings, Vim mode off, autosave on window change, UI 16, JetBrains Mono 15 and default icons.
+For Zed offer VS Code bindings, Vim mode off, autosave on window change, UI 16, JetBrains Mono 15 and default icons.
 
 ## Application menu
 

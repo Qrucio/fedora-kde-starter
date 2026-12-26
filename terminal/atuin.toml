@@ -1,0 +1,7 @@
+style = "compact"
+inline_height = 12
+filter_mode = "global"
+filter_mode_shell_up_key_binding = "global"
+show_preview = false
+enter_accept = true
+update_check = false

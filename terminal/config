@@ -28,5 +28,5 @@ clipboard-paste-protection = true
 gtk-single-instance = true
 quit-after-last-window-closed = false
 
-# Optional workaround for misleading idle I/O pressure. Test only if needed.
-# async-backend = epoll
+# Event loop
+async-backend = epoll

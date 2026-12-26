@@ -21,13 +21,13 @@ Create a dated backup under ~/.local/state/fedora-kde-setup with umask 077. Reco
 
 ## Set up the selected apps
 
-Include Spotify, Blip and selected extras in the desktop approval. For Steam, complete STEAM.md. Install and configure them before arranging panel icons and launcher shortcuts. Follow the setup and testing steps in EXTRAS.md. Include the results in the handoff.
+Install and configure Ghostty from TERMINAL.md on every setup, including custom and basics. Include it with Spotify, Blip and selected extras in the desktop approval. Treat Ghostty as a required component, with no separate preference question. For Steam, complete STEAM.md. Install and configure them before arranging panel icons and launcher shortcuts. Follow the setup and testing steps in EXTRAS.md. Include the results in the handoff.
 
 ## Desktop presets
 
 Both presets include the following features. Preserve existing shortcut assignments where they conflict, especially accessibility bindings.
 
-* **App search** — Follow LAUNCHER.md. Set Alt+Space to open Vicinae. Merge the appearance, navigation and action-panel settings from launcher/preferences.json. Additional providers, clipboard storage, indexing, automatic paste and keyboard remapping require opt-in.
+* **App search** — Follow LAUNCHER.md. Set Alt+Space to open Vicinae. Merge the appearance, navigation and action-panel settings from launcher/preferences.json. Additional providers, clipboard storage, indexing, and automatic paste require opt-in.
 * **Taskbar** — Start visible. Bind Meta+Alt+S to the panel helper in DESKTOP.md.
 * **Floating video** — Configure manual picture-in-picture for each selected browser (or the existing default if none are selected) using DESKTOP.md.
 * **Screenshots** — Follow EXTRAS.md for Print to copy a region and Meta+Shift+T to copy text in the current language.
