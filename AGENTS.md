@@ -9,7 +9,7 @@ Ask these three questions one at a time, using answers already given.
 1. During the initial read-only check, ask “What do you mostly use your laptop for? Classes, browsing, gaming or editing videos?” Pick a realistic test based on the answer.
 2. Once graphics work, ask “Would you like your friend’s dark desktop and shortcuts, just the shortcuts with your current look, or to pick things yourself?” Recommend the first option if they’re unsure.
 
-3. Follow the app menu in EXTRAS.md for every preset. Include Spotify in the base setup and Blip as the default transfer app. Ask once about optional additions, including VLC and Steam with Proton. Reuse choices already given.
+3. Follow the app menu in EXTRAS.md for every preset. Include Spotify in the base setup and Blip as the default transfer app. In the same multi-select menu, show Helium, Ardia, Google Chrome and Zen Browser alongside VLC and Steam with Proton. Accept any combination. Reuse choices already given.
 
 Make technical decisions from the installed software, hardware and language. Explain the result in everyday words. In custom mode, discuss one requested feature at a time. The module guides are recipes you can consult as needed.
 
@@ -29,7 +29,7 @@ Both presets include the following features. Preserve existing shortcut assignme
 
 * **App search** — Follow LAUNCHER.md. Set Alt+Space to open Vicinae. Merge the appearance, navigation and action-panel settings from launcher/preferences.json. Additional providers, clipboard storage, indexing, automatic paste and keyboard remapping require opt-in.
 * **Taskbar** — Start visible. Bind Meta+Alt+S to the panel helper in DESKTOP.md.
-* **Floating video** — Configure manual picture-in-picture for the chosen browser using DESKTOP.md.
+* **Floating video** — Configure manual picture-in-picture for each selected browser (or the existing default if none are selected) using DESKTOP.md.
 * **Screenshots** — Follow EXTRAS.md for Print to copy a region and Meta+Shift+T to copy text in the current language.
 
 The full preset adds the dark style, fonts and bottom panel from DESKTOP.md. Use the remaining recipes for custom requests.

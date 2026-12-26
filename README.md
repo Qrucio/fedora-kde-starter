@@ -6,7 +6,7 @@ A guided setup for Fedora KDE Plasma on Wayland. An AI coding agent checks the l
 
 Open an agent with terminal access on the laptop and paste this prompt.
 
-> Clone https://github.com/Qrucio/fedora-kde-starter and follow AGENTS.md. I'm new to Linux. Start with a read-only hardware check. Verify the drivers, everyday graphics and NVIDIA gaming performance before customizing the desktop. Set up Spotify and Blip, then let me pick extras like VLC and Steam. If I choose Steam, set up Proton and test a Windows game with me. Handle technical choices, explain approvals in plain English and keep backups. Finish with a short list of shortcuts, what works and anything still untested.
+> Clone https://github.com/Qrucio/fedora-kde-starter and follow AGENTS.md. I'm new to Linux. Start with a read-only hardware check. Verify the drivers, everyday graphics and NVIDIA gaming performance before customizing the desktop. Set up Spotify and Blip, then let me choose any combination of Helium, Ardia, Google Chrome and Zen Browser alongside extras like VLC and Steam. If I choose Steam, set up Proton and test a Windows game with me. Handle technical choices, explain approvals in plain English and keep backups. Finish with a short list of shortcuts, what works and anything still untested.
 
 You can also [download the ZIP](https://github.com/Qrucio/fedora-kde-starter/releases/latest/download/Fedora-KDE.zip), extract it and open the folder in your agent. Nothing runs on download. The agent will need your help for sign-ins, restarts and some hands-on tests.
 

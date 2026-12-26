@@ -36,16 +36,27 @@ Include Spotify for music in every preset. Use Blip for device transfers and as 
 
 ### Ask once about extras
 
-Remove choices already installed or answered. Keep VLC available even if another player is present. For existing Steam, offer the Proton setup if needed. Add at most two relevant options from the shortlist. For example, the agent could ask the following.
+Show all four browsers together, marking any already installed. Reuse those installations. Omit other choices already answered. Keep VLC available even if another player is present. For existing Steam, offer the Proton setup if needed. Add at most two relevant options from the shortlist. For example, the agent could ask the following.
 
 > I’ll set up Spotify for music and Blip for sending files. Which extras would you like?
 >
-> 1. VLC — play videos (recommended)
-> 2. Steam with Proton — play compatible Windows games
+> **Browsers — pick as many as you like**
 >
-> Pick numbers, name another app, or say “just the basics”.
+> 1. Helium
+> 2. Ardia
+> 3. Google Chrome
+> 4. Zen Browser
+>
+> **Other apps**
+>
+> 5. VLC — play videos (recommended)
+> 6. Steam with Proton — play compatible Windows games
+>
+> Reply with numbers like “1, 3, 5”, app names, “all browsers”, or “just the basics”. You can also say “make Chrome my default”.
 
 “Just the basics” means Spotify and Blip. For “your picks”, include VLC and add Steam if the owner mentioned gaming. Confirm any substitute for an unavailable app.
+
+“All browsers” selects 1 through 4. Keep the existing default unless the owner names a replacement. Install and test every selected browser independently. Verify KDE launcher entries, video playback and floating video in each. Check that links from another app open in the intended default. If a browser is unavailable, complete the other selections and flag it in the handoff.
 
 ### Install, configure and verify
 
@@ -56,7 +67,6 @@ Remove choices already installed or answered. Keep VLC available even if another
 
 ### Options for building the shortlist
 
-* Browsing — Firefox, Chrome, Zen, Helium or Ardia.
 * Notes and study — TickTick, ONLYOFFICE, Rnote.
 * Transfer and remote work — RustDesk, Termius. Keep unattended access disabled.
 * Credentials — Proton Pass, Ente Auth.

@@ -25,7 +25,7 @@ Each folder under kwin/scripts or kwin/effects is one complete source package. I
 
 ## Picture in picture
 
-Select the bundled script for Ardia, Helium or Zen. Verify manual PiP first. Zen offers automatic switching in browser preferences and the optional Pimp your PiP mod. In Helium offer Automatic Picture-in-Picture after reviewing its permissions. For Ardia check its installed browser settings. Use one trigger per browser.
+Repeat for each selected browser. Use the matching bundled script for Ardia, Helium or Zen. For Chrome start with detected KDE window rules. Verify manual PiP first. Zen offers automatic switching in browser preferences and the optional Pimp your PiP mod. In Helium offer Automatic Picture-in-Picture after reviewing its permissions. For Ardia check its installed browser settings. Use one trigger per browser.
 
 1. Open a public test video. Use KDE Window Rules → Add New → Detect Window Properties on the actual PiP. Match exact app class AND a narrow PiP title. Expected classes include ardia, helium, net.imput.helium, zen, zen-browser or app.zen_browser.zen. English title regex is `^[Pp]icture[- ][Ii]n[- ][Pp]icture$`. Use the localized title when needed. Inspect the script matcher too. If it differs adapt a staged copy and retest.
 2. Set Keep above to Force temporarily where available, Skip taskbar, pager and switcher to Force Yes, and focus stealing prevention to Extreme for PiP only. Confirm ordinary windows are unaffected. Merge through the UI, preserving existing rule order and IDs.
