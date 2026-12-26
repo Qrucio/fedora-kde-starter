@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tmp="$(mktemp --tmpdir="${XDG_RUNTIME_DIR:-/tmp}" spectacle-region-XXXXXX.png)"
+trap 'rm -f "$tmp"' EXIT
+
+# Capture region in background, accept on click-and-release, no notification
+spectacle -b -r -k -n -o "$tmp"
+
+# Only touch the clipboard if the capture succeeded (not cancelled with Esc)
+if [[ -s "$tmp" ]]; then
+    wl-copy --type image/png < "$tmp"
+fi

@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "KWin/Effect",
+  "KPlugin": {
+    "Category": "Window Open/Close Animation",
+    "Description": "Disables window open and close animations for Vicinae",
+    "EnabledByDefault": true,
+    "Id": "vicinae-no-animation",
+    "License": "GPL",
+    "Name": "Vicinae No Animation"
+  },
+  "X-KDE-Ordering": 50,
+  "X-Plasma-API": "javascript"
+}

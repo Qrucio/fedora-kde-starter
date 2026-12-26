@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Capture a rectangular region via Spectacle, run Tesseract OCR, and copy text to clipboard."""
+
+import configparser
+import ctypes
+import glob
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from PIL import Image, ImageOps
+
+
+TESSDATA_DIR = "/usr/share/tesseract/tessdata"
+
+
+def load_libtesseract() -> ctypes.CDLL:
+    candidates = [
+        "libtesseract.so.5.5",
+        "libtesseract.so.5",
+        *sorted(glob.glob("/usr/lib64/libtesseract.so.*"), reverse=True),
+        *sorted(glob.glob("/lib64/libtesseract.so.*"), reverse=True),
+        *sorted(glob.glob("/usr/lib/libtesseract.so.*"), reverse=True),
+    ]
+    for candidate in candidates:
+        try:
+            return ctypes.CDLL(candidate)
+        except OSError:
+            continue
+    raise RuntimeError("Could not load libtesseract shared library")
+
+
+def pick_ocr_languages() -> str:
+    available = {
+        p.stem
+        for p in Path(TESSDATA_DIR).glob("*.traineddata")
+        if p.stem != "osd"
+    }
+    spectacle_rc = Path.home() / ".config" / "spectaclerc"
+    if spectacle_rc.exists():
+        cfg = configparser.ConfigParser(interpolation=None)
+        cfg.read(spectacle_rc, encoding="utf-8")
+        for section in cfg.sections():
+            if cfg.has_option(section, "ocrLanguages"):
+                raw = cfg.get(section, "ocrLanguages")
+                langs = [l.strip() for l in raw.split(",") if l.strip() in available]
+                if langs:
+                    return "+".join(langs)
+    if "eng" in available:
+        return "eng"
+    if available:
+        return next(iter(sorted(available)))
+    raise RuntimeError(f"No Tesseract language data found in {TESSDATA_DIR}")
+
+
+def ocr_image(image_path: Path) -> str:
+    img = Image.open(image_path).convert("RGB")
+    if img.width < 1200 and img.height < 600:
+        img = img.resize((img.width * 2, img.height * 2), Image.Resampling.LANCZOS)
+    border_color = img.getpixel((0, 0))
+    img = ImageOps.expand(img, border=16, fill=border_color)
+    raw = img.tobytes()
+
+    tess = load_libtesseract()
+    tess.TessBaseAPICreate.restype = ctypes.c_void_p
+    tess.TessBaseAPIDelete.argtypes = [ctypes.c_void_p]
+    tess.TessBaseAPIInit3.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p]
+    tess.TessBaseAPIInit3.restype = ctypes.c_int
+    tess.TessBaseAPISetImage.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_char_p,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+        ctypes.c_int,
+    ]
+    tess.TessBaseAPIRecognize.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    tess.TessBaseAPIRecognize.restype = ctypes.c_int
+    tess.TessBaseAPIGetUTF8Text.argtypes = [ctypes.c_void_p]
+    tess.TessBaseAPIGetUTF8Text.restype = ctypes.c_void_p
+    tess.TessDeleteText.argtypes = [ctypes.c_void_p]
+    tess.TessBaseAPIEnd.argtypes = [ctypes.c_void_p]
+
+    langs = pick_ocr_languages()
+    api = tess.TessBaseAPICreate()
+    if not api:
+        raise RuntimeError("Failed to create TessBaseAPI")
+    try:
+        if tess.TessBaseAPIInit3(api, TESSDATA_DIR.encode("utf-8"), langs.encode("utf-8")) != 0:
+            raise RuntimeError(f"Failed to initialize Tesseract with languages: {langs}")
+        tess.TessBaseAPISetImage(api, raw, img.width, img.height, 3, img.width * 3)
+        if tess.TessBaseAPIRecognize(api, None) != 0:
+            raise RuntimeError("Tesseract recognition failed")
+        txt_ptr = tess.TessBaseAPIGetUTF8Text(api)
+        if not txt_ptr:
+            return ""
+        try:
+            return ctypes.cast(txt_ptr, ctypes.c_char_p).value.decode("utf-8", errors="replace").strip()
+        finally:
+            tess.TessDeleteText(txt_ptr)
+    finally:
+        tess.TessBaseAPIEnd(api)
+        tess.TessBaseAPIDelete(api)
+
+
+def copy_to_clipboard(text: str) -> None:
+    if os.environ.get("WAYLAND_DISPLAY") and shutil.which("wl-copy"):
+        subprocess.run(
+            ["wl-copy", "--type", "text/plain;charset=utf-8"],
+            input=text.encode("utf-8"),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+    elif shutil.which("xclip"):
+        subprocess.run(
+            ["xclip", "-selection", "clipboard"],
+            input=text.encode("utf-8"),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+    else:
+        raise RuntimeError("No clipboard utility (wl-copy or xclip) found")
+
+
+def notify(summary: str, body: str = "") -> None:
+    if shutil.which("notify-send"):
+        cmd = ["notify-send", "-a", "Spectacle OCR", "-i", "spectacle", "-t", "3000", summary]
+        if body:
+            cmd.append(body)
+        subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+
+
+def main() -> int:
+    if len(sys.argv) > 1:
+        image_path = Path(sys.argv[1])
+        text = ocr_image(image_path)
+    else:
+        runtime_dir = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
+        with tempfile.TemporaryDirectory(dir=runtime_dir, prefix="spectacle-ocr-") as tmpdir:
+            tmp_png = Path(tmpdir) / "capture.png"
+            subprocess.run(
+                ["spectacle", "-b", "-r", "-k", "-n", "-o", str(tmp_png)],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+            if not tmp_png.exists() or tmp_png.stat().st_size == 0:
+                return 0
+            text = ocr_image(tmp_png)
+
+    if not text:
+        notify("No text detected")
+        return 0
+
+    copy_to_clipboard(text)
+    notify("Text copied to clipboard")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        notify("Text extraction failed", str(exc))
+        raise

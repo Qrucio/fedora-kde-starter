@@ -1,0 +1,108 @@
+{
+  "close_on_focus_loss": true,
+  "pop_to_root_on_close": true,
+  "wrap_navigation": true,
+  "tray": {
+    "enabled": false
+  },
+  "font": {
+    "rendering": "qt",
+    "normal": {
+      "family": "Inter",
+      "size": 11
+    }
+  },
+  "theme": {
+    "light": {
+      "name": "vicinae-dark",
+      "icon_theme": "Breeze Dark"
+    },
+    "dark": {
+      "name": "vicinae-dark",
+      "icon_theme": "Breeze Dark"
+    }
+  },
+  "launcher_window": {
+    "rounding": 24,
+    "opacity": 0.6,
+    "compact_mode": {
+      "enabled": false
+    }
+  },
+  "keybinds": {
+    "toggle-action-panel": "control+K"
+  },
+  "providers": {
+    "core": {
+      "entrypoints": {
+        "search-emojis": {
+          "preferences": {
+            "defaultAction": "paste",
+            "skinTone": "default"
+          }
+        },
+        "settings": {
+          "alias": "vic"
+        }
+      }
+    },
+    "clipboard": {
+      "entrypoints": {
+        "history": {
+          "preferences": {
+            "defaultAction": "paste"
+          }
+        }
+      }
+    },
+    "files": {
+      "entrypoints": {
+        "search": {
+          "alias": "f"
+        }
+      }
+    },
+    "applications": {
+      "entrypoints": {
+        "com.mitchellh.ghostty": {
+          "alias": "terminal"
+        },
+        "com.obsproject.Studio": {
+          "alias": "obs"
+        },
+        "com.termius.Termius": {
+          "alias": "ssh"
+        },
+        "opencode-rune": {
+          "alias": "op"
+        },
+        "systemsettings": {
+          "alias": "sys"
+        }
+      }
+    },
+    "snippets": {
+      "preferences": {
+        "enabled": true,
+        "undo": true,
+        "layout": "",
+        "prePasteDelay": "0",
+        "keyDelay": "2"
+      }
+    },
+    "@mblode/store.raycast.google-search": {
+      "entrypoints": {
+        "index": {
+          "alias": "g"
+        }
+      }
+    },
+    "@chkpwd/store.raycast.ente-auth": {
+      "entrypoints": {
+        "index": {
+          "alias": "auth"
+        }
+      }
+    }
+  }
+}

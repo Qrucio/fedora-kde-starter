@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+python3 - <<'PY'
+import json
+import subprocess
+import sys
+
+sinks = json.loads(subprocess.check_output(["pactl", "-f", "json", "list", "sinks"], text=True))
+if not sinks:
+    sys.exit(0)
+
+default_sink = subprocess.check_output(["pactl", "get-default-sink"], text=True).strip()
+
+lines = []
+for s in sinks:
+    desc = s.get("description") or s["name"]
+    prefix = "✓ " if s["name"] == default_sink else "  "
+    lines.append(f"{prefix}{desc}")
+
+proc = subprocess.run(
+    [
+        "vicinae",
+        "dmenu",
+        "-n",
+        "Audio Output",
+        "-p",
+        "Select audio output device...",
+        "-f",
+        "index",
+        "--no-footer",
+        "--no-quick-look",
+    ],
+    input="\n".join(lines) + "\n",
+    text=True,
+    capture_output=True,
+)
+
+if proc.returncode != 0 or not proc.stdout.strip():
+    sys.exit(0)
+
+try:
+    idx = int(proc.stdout.strip())
+except ValueError:
+    sys.exit(0)
+
+if not (0 <= idx < len(sinks)):
+    sys.exit(0)
+
+target = sinks[idx]["name"]
+subprocess.run(["pactl", "set-default-sink", target], check=True)
+
+inputs = json.loads(subprocess.check_output(["pactl", "-f", "json", "list", "sink-inputs"], text=True))
+for inp in inputs:
+    subprocess.run(["pactl", "move-sink-input", str(inp["index"]), target], check=False)
+PY

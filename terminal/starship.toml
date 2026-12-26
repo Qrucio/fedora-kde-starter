@@ -1,0 +1,61 @@
+# Clean, dark-theme-friendly Starship prompt (TokyoNight palette)
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = true
+
+format = """
+$directory\
+$git_branch\
+$git_status\
+$c\
+$rust\
+$golang\
+$nodejs\
+$python\
+$cmd_duration\
+$line_break\
+$character"""
+
+[character]
+success_symbol = "[❯](bold #9ece6a)"
+error_symbol = "[❯](bold #f7768e)"
+
+[directory]
+style = "bold #7aa2f7"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " 󰌾"
+
+[git_branch]
+symbol = " "
+style = "bold #bb9af7"
+format = "on [$symbol$branch(:$remote_branch)]($style) "
+
+[git_status]
+style = "bold #e0af68"
+format = "([$all_status$ahead_behind]($style) )"
+
+[cmd_duration]
+min_time = 2000
+style = "bold #e0af68"
+format = "took [$duration]($style) "
+
+[python]
+symbol = " "
+style = "#7dcfff"
+
+[nodejs]
+symbol = " "
+style = "#9ece6a"
+
+[rust]
+symbol = " "
+style = "#ff9e64"
+
+[golang]
+symbol = " "
+style = "#7dcfff"
+
+[c]
+symbol = " "
+style = "#7aa2f7"

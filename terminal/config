@@ -1,0 +1,32 @@
+# Shell (keep Bash as login shell, use Zsh interactively in Ghostty)
+command = /usr/bin/zsh
+
+# Window geometry & spacing
+window-width = 130
+window-height = 35
+window-padding-x = 12
+window-padding-y = 10
+window-padding-balance = true
+
+# Theme & unified titlebar/tabs
+theme = TokyoNight Night
+window-theme = ghostty
+window-decoration = client
+gtk-titlebar-style = tabs
+gtk-toolbar-style = flat
+gtk-wide-tabs = false
+
+# Typography
+font-family = JetBrainsMono Nerd Font
+font-size = 11
+
+# Ergonomics
+mouse-hide-while-typing = true
+clipboard-paste-protection = true
+
+# Single-instance daemon (keep background process alive for fast new windows)
+gtk-single-instance = true
+quit-after-last-window-closed = false
+
+# Optional workaround for misleading idle I/O pressure. Test only if needed.
+# async-backend = epoll

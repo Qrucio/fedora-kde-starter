@@ -1,0 +1,11 @@
+--- a/contents/views/Panel.qml
++++ b/contents/views/Panel.qml
+@@ -188,7 +188,7 @@
+     property bool isTransparent: panel.opacityMode === Panel.Translucent
+     property bool isAdaptive: panel.opacityMode === Panel.Adaptive
+     property bool floating: panel.floating
+-    property var stateTriggers: [floating, touchingWindowOrKeyboard, isOpaque, isAdaptive, isTransparent, containment, panel.floatingApplets]
++    property var stateTriggers: [floating, touchingWindowOrKeyboard, isOpaque, isAdaptive, isTransparent, containment, panel.floatingApplets, panel.visibilityMode]
+     onStateTriggersChanged: {
+         let opaqueApplets = false
+         let floatingApplets = false

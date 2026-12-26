@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": {
+    "Description": "Places Ardia Picture-in-Picture windows in the bottom-right workarea corner without fighting manual moves",
+    "Icon": "preferences-system-windows-script-test",
+    "Id": "ardia-pip-placement",
+    "License": "GPL-2.0-or-later",
+    "Name": "Ardia PiP Smart Placement"
+  },
+  "X-Plasma-API": "javascript"
+}

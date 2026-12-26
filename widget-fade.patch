@@ -1,0 +1,123 @@
+--- a/contents/ui/main.qml
++++ b/contents/ui/main.qml
+@@ -18,6 +18,8 @@
+ import org.kde.private.desktopcontainment.folder as Folder
+ 
+ import org.kde.plasma.private.containmentlayoutmanager as ContainmentLayoutManager
++import org.kde.taskmanager as TaskManager
++import org.kde.kwindowsystem
+ 
+ import "code/FolderTools.js" as FolderTools
+ 
+@@ -62,6 +64,44 @@
+ 
+     property bool isUiReady: Plasmoid.containment.corona.isScreenUiReady(root.screen)
+ 
++    TaskManager.ActivityInfo {
++        id: activityInfo
++    }
++
++    TaskManager.TasksModel {
++        id: activeWindowTasks
++        filterByCurrentVirtualDesktop: true
++        filterByActivity: true
++        filterByScreen: false
++        filterHidden: true
++        filterMinimized: true
++        activity: activityInfo.currentActivity
++        groupMode: TaskManager.TasksModel.GroupDisabled
++    }
++
++    readonly property bool rawShowDesktopWidgets: KWindowSystem.showingDesktop
++        || !activeWindowTasks.activeTask.valid
++        || (Plasmoid.containment?.corona?.editMode ?? false)
++
++    property bool showDesktopWidgets: rawShowDesktopWidgets
++
++    Timer {
++        id: showWidgetsDebounceTimer
++        interval: 60
++        onTriggered: root.showDesktopWidgets = root.rawShowDesktopWidgets
++    }
++
++    onRawShowDesktopWidgetsChanged: {
++        // Hide immediately when a window focuses; show immediately on Peek at Desktop or Edit Mode.
++        // Debounce only the transition to visible when closing/switching windows to avoid brief flicker.
++        if (!rawShowDesktopWidgets || KWindowSystem.showingDesktop || (Plasmoid.containment?.corona?.editMode ?? false)) {
++            showWidgetsDebounceTimer.stop();
++            showDesktopWidgets = rawShowDesktopWidgets;
++        } else {
++            showWidgetsDebounceTimer.restart();
++        }
++    }
++
+     readonly property int hoverActivateDelay: 750 // Magic number that matches Dolphin's auto-expand folders delay.
+ 
+     readonly property FolderViewLayerLoader folderViewLayer: fullRepresentationItem.folderViewLayer
+@@ -323,6 +363,43 @@
+             appletContainerComponent: ContainmentLayoutManager.BasicAppletContainer {
+                 id: appletContainer
+ 
++                property bool draggingOut: false
++                property Item blurMaskItem: null
++
++                function updateBlurMaskItem(): void {
++                    const bg = appletContainer.background as QtObject;
++                    blurMaskItem = (bg && "maskItem" in bg) ? (bg.maskItem as Item) : null;
++                }
++
++                opacity: root.showDesktopWidgets ? 1 : 0
++                enabled: root.showDesktopWidgets
++                visible: !draggingOut
++
++                Behavior on opacity {
++                    NumberAnimation {
++                        duration: root.showDesktopWidgets ? 280 : 150
++                        easing.type: Easing.OutCubic
++                    }
++                }
++
++                onBackgroundChanged: updateBlurMaskItem()
++                Component.onCompleted: updateBlurMaskItem()
++
++                Connections {
++                    target: appletContainer.background
++                    ignoreUnknownSignals: true
++                    function onMaskItemChanged(): void {
++                        appletContainer.updateBlurMaskItem();
++                    }
++                }
++
++                Binding {
++                    target: appletContainer.blurMaskItem
++                    property: "opacity"
++                    value: appletContainer.opacity
++                    when: appletContainer.blurMaskItem !== null
++                }
++
+                 editModeCondition: Plasmoid.immutable
+                     ? ContainmentLayoutManager.ItemContainer.Locked
+                     : ContainmentLayoutManager.ItemContainer.AfterPressAndHold
+@@ -349,12 +426,11 @@
+                     "text/x-plasmoidinstanceid": Plasmoid.containment.id+':'+appletContainer.applet.plasmoid.id
+                 }
+                 Drag.onDragFinished: dropEvent => {
++                    appletContainer.draggingOut = false
+                     if (dropEvent == Qt.MoveAction) {
+-                        appletContainer.visible = true
+                         appletContainer.applet.visible = true
+                         //currentApplet.applet.plasmoid.internalAction("remove").trigger()
+                     } else {
+-                        appletContainer.visible = true
+                         //appletsModel.insert(configurationArea.draggedItemIndex - 1, {applet: appletContainer.applet});
+                     }
+                     //appletContainer.destroy()
+@@ -376,7 +452,7 @@
+                         appletsLayout.hidePlaceHolder();
+                         appletContainer.grabToImage(result => {
+                             appletContainer.Drag.imageSource = result.url
+-                            appletContainer.visible = false
++                            appletContainer.draggingOut = true
+                             appletContainer.Drag.active = true
+                         })
+                     }

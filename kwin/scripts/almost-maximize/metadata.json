@@ -1,0 +1,11 @@
+{
+  "KPackageStructure": "KWin/Script",
+  "KPlugin": {
+    "Description": "Resizes the active window to 90% of the usable screen area, centered",
+    "Icon": "preferences-system-windows-script-test",
+    "Id": "almost-maximize",
+    "License": "GPL-2.0-or-later",
+    "Name": "Almost Maximize"
+  },
+  "X-Plasma-API": "javascript"
+}
